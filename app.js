@@ -282,17 +282,17 @@
         disclaimer: "<strong>Medical Disclaimer:</strong> DERMA-NOVA provides everyday skincare guidance and product education to support your daily care routine. It does not diagnose medical conditions or replace advice from a certified doctor or dermatologist. Always consult a healthcare professional for severe, painful, or persistent skin concerns."
       },
       chat: {
-        subtitle: "Phantom AI • Built under TechPhantom by Vineet Mishra",
+        subtitle: "Skin Health & Nutrition Assistant",
         orbLabel: "Phantom AI",
         placeholder: "Ask Phantom AI about skin, serums, or diet...",
-        greeting: "Hi! I'm Phantom AI • Built under TechPhantom by Vineet Mishra. Ask me anything in simple words about skincare, CeraVe routines, serums, or healthy skin foods!",
+        greeting: "Hi! I'm Phantom AI. Ask me anything in simple words about skincare, CeraVe routines, serums, face yoga, or healthy skin foods!",
         chips: [
           "How do I stop pimples?",
           "Can I mix Vitamin C and Niacinamide?",
           "What foods clear oily skin?",
           "My face feels tight after washing"
         ],
-        refusal: "Not my business! I'm Phantom AI, built under TechPhantom by Vineet Mishra—ask me anything about skincare, routines, serums, or healthy skin foods."
+        refusal: "I'm Phantom AI, a dedicated skin health & wellness specialist. I can only help with skincare, routines, serums, face yoga, and healthy skin nutrition—ask me anything about your skin!"
       }
     },
 
@@ -513,17 +513,17 @@
         disclaimer: "<strong>चिकित्सा अस्वीकरण:</strong> DERMA-NOVA दैनिक त्वचा देखभाल और उत्पाद जानकारी में सहायता के लिए है। यह किसी डॉक्टर या त्वचा विशेषज्ञ की सलाह का विकल्प नहीं है।"
       },
       chat: {
-        subtitle: "Phantom AI • Built under TechPhantom by Vineet Mishra",
+        subtitle: "त्वचा स्वास्थ्य व पोषण सहायक",
         orbLabel: "Phantom AI",
         placeholder: "स्किन, सीरम या डाइट के बारे में Phantom AI से पूछें...",
-        greeting: "नमस्ते! मैं हूँ Phantom AI • Built under TechPhantom by Vineet Mishra। मुझसे स्किनकेयर, CeraVe रूटीन, विटामिन-सीरम या त्वचा के लिए सही खाने के बारे में कुछ भी पूछें!",
+        greeting: "नमस्ते! मैं Phantom AI हूँ। मुझसे आसान शब्दों में स्किनकेयर, CeraVe रूटीन, सीरम, फेस योगा या त्वचा के लिए स्वस्थ भोजन के बारे में कुछ भी पूछें!",
         chips: [
           "पिंपल्स कैसे रोकें?",
           "क्या विटामिन C और नियासिनमाइड साथ लगाएं?",
           "तैलीय त्वचा के लिए क्या खाएं?",
           "धोने के बाद चेहरा खिंचता है"
         ],
-        refusal: "यह मेरा विषय नहीं है! मैं Phantom AI हूँ, जिसे TechPhantom के तहत Vineet Mishra ने बनाया है—मुझसे केवल स्किनकेयर, रूटीन, सीरम या त्वचा के स्वस्थ भोजन के बारे में पूछें।"
+        refusal: "मैं Phantom AI हूँ, त्वचा स्वास्थ्य और देखभाल का समर्पित सहायक। मैं केवल स्किनकेयर, रूटीन, सीरम, फेस योगा और स्वस्थ त्वचा आहार में मदद कर सकता हूँ—अपनी त्वचा के बारे में कुछ भी पूछें!"
       }
     },
 
@@ -744,17 +744,17 @@
         disclaimer: "<strong>चिकित्सा सूचना:</strong> DERMA-NOVA खाली रोज के त्वचा देखभाल आ जानकारी खातिर बा। ई डॉक्टर के इलाज के जगह ना लेला।"
       },
       chat: {
-        subtitle: "Phantom AI • Built under TechPhantom by Vineet Mishra",
+        subtitle: "त्वचा सेहत आ पोषण मददगार",
         orbLabel: "Phantom AI",
         placeholder: "त्वचा, सीरम चाहे खाना के बारे में Phantom AI से पूछीं...",
-        greeting: "प्रणाम! हम बानी Phantom AI • Built under TechPhantom by Vineet Mishra। हमसे स्किनकेयर, CeraVe रूटीन, सीरम या त्वचा खातिर बढ़िया खाना के बारे में कुछो पूछीं!",
+        greeting: "प्रणाम! हम Phantom AI बानी। हमसे आसान बात में स्किनकेयर, CeraVe रूटीन, सीरम, फेस योगा या बढ़िया खाना के बारे में कुछो पूछीं!",
         chips: [
           "पिंपल्स कइसे कम करीं?",
           "विटामिन C आ नियासिनमाइड साथ लगाईं?",
           "तैलीय चेहरा खातिर का खाईं?",
           "धोवला पर खिंचाव काहे होला?"
         ],
-        refusal: "ई हमरा काम के बाहर बा! हम Phantom AI बानी, जेकरा के TechPhantom के तहत Vineet Mishra बनवले बाड़न—हमसे खाली स्किनकेयर, रूटीन, सीरम या त्वचा के स्वस्थ खाना के बारे में पूछीं।"
+        refusal: "हम Phantom AI बानी, खाली त्वचा सेहत आ देखभाल के विशेषज्ञ। हम केवल स्किनकेयर, रूटीन, सीरम, फेस योगा आ स्वस्थ खाना में मदद कर सकत बानी—अपना त्वचा के बारे में कुछो पूछीं!"
       }
     },
 
@@ -975,17 +975,17 @@
         disclaimer: "<strong>Aviso Médico:</strong> DERMA-NOVA ofrece orientación diaria de cuidado cosmético y no sustituye la consulta con un médico o dermatólogo certificado."
       },
       chat: {
-        subtitle: "Phantom AI • Built under TechPhantom by Vineet Mishra",
+        subtitle: "Asistente de Salud Cutánea y Nutrición",
         orbLabel: "Phantom AI",
         placeholder: "Pregunta a Phantom AI sobre piel, sérums o dieta...",
-        greeting: "¡Hola! Soy Phantom AI • Built under TechPhantom by Vineet Mishra. Pregúntame en palabras simples sobre piel, rutinas CeraVe, sérums o alimentos saludables.",
+        greeting: "¡Hola! Soy Phantom AI. Pregúntame en palabras simples sobre cuidado facial, rutinas CeraVe, sérums, yoga facial o alimentos saludables para la piel.",
         chips: [
           "¿Cómo controlar los granos?",
           "¿Puedo mezclar Vitamina C y Niacinamida?",
           "¿Qué alimentos limpian la piel grasa?",
           "Siento la cara tirante al lavar"
         ],
-        refusal: "¡Ese no es mi tema! Soy Phantom AI, creado bajo TechPhantom por Vineet Mishra—pregúntame sobre cuidado facial, rutinas, sérums o alimentos saludables para tu piel."
+        refusal: "Soy Phantom AI, especialista dedicado a la salud y cuidado de la piel. Solo puedo ayudarte con rutinas faciales, sérums, yoga facial y nutrición cutánea—pregúntame lo que necesites sobre tu piel."
       }
     },
 
@@ -1206,17 +1206,17 @@
         disclaimer: "<strong>Avis Médical :</strong> DERMA-NOVA propose des conseils quotidiens de soin cosmétique et ne remplace en aucun cas l'avis d'un médecin ou d'un dermatologue."
       },
       chat: {
-        subtitle: "Phantom AI • Built under TechPhantom by Vineet Mishra",
+        subtitle: "Assistant Santé de la Peau & Nutrition",
         orbLabel: "Phantom AI",
         placeholder: "Posez une question sur peau, sérums ou repas...",
-        greeting: "Bonjour ! Je suis Phantom AI • Built under TechPhantom by Vineet Mishra. Posez-moi vos questions simplement sur votre peau, vos sérums, vos routines CeraVe ou les bons aliments !",
+        greeting: "Bonjour ! Je suis Phantom AI. Posez-moi vos questions simplement sur les soins de la peau, les routines CeraVe, les sérums, le yoga facial ou l'alimentation saine !",
         chips: [
           "Comment calmer les boutons ?",
           "Puis-je associer Vitamine C et Niacinamide ?",
           "Quels aliments pour peau grasse ?",
           "Ma peau tire après le lavage"
         ],
-        refusal: "Ce n'est pas mon domaine ! Je suis Phantom AI, conçu sous TechPhantom par Vineet Mishra—posez-moi plutôt vos questions sur les soins de la peau, les routines, les sérums ou l'alimentation saine."
+        refusal: "Je suis Phantom AI, spécialiste dédié à la santé et au bien-être de la peau. Je peux uniquement vous aider sur les soins, routines, sérums, yoga facial et nutrition cutanée—posez-moi toute question sur votre peau !"
       }
     }
   };
@@ -1742,11 +1742,25 @@
      ------------------------------------------------------------------------ */
   const PHANTOM_REPLIES = {
     greeting: {
-      en: "Hi! I'm Phantom AI • Built under TechPhantom by Vineet Mishra. Ask me anything in simple words about skincare, CeraVe routines, serums, or healthy skin foods!",
-      hi: "नमस्ते! मैं हूँ Phantom AI • Built under TechPhantom by Vineet Mishra। मुझसे स्किनकेयर, CeraVe रूटीन, विटामिन-सीरम या त्वचा के भोजन के बारे में पूछें!",
-      bho: "प्रणाम! हम बानी Phantom AI • Built under TechPhantom by Vineet Mishra। हमसे स्किनकेयर, CeraVe, सीरम या बढ़िया खाना के बारे में कुछो पूछीं!",
-      es: "¡Hola! Soy Phantom AI • Built under TechPhantom by Vineet Mishra. Pregúntame sobre tu piel, rutinas CeraVe, sérums o alimentación saludable.",
-      fr: "Bonjour ! Je suis Phantom AI • Built under TechPhantom by Vineet Mishra. Posez-moi vos questions sur la peau, les routines CeraVe, les sérums ou l'alimentation !"
+      en: "Hi! I'm Phantom AI. Ask me anything in simple words about skincare, CeraVe routines, serums, face yoga, or healthy skin foods!",
+      hi: "नमस्ते! मैं Phantom AI हूँ। मुझसे आसान शब्दों में स्किनकेयर, CeraVe रूटीन, सीरम, फेस योगा या त्वचा के लिए स्वस्थ भोजन के बारे में पूछें!",
+      bho: "प्रणाम! हम Phantom AI बानी। हमसे स्किनकेयर, CeraVe रूटीन, सीरम, फेस योगा या बढ़िया खाना के बारे में कुछो पूछीं!",
+      es: "¡Hola! Soy Phantom AI. Pregúntame en palabras simples sobre cuidado facial, rutinas CeraVe, sérums, yoga facial o alimentos saludables para la piel.",
+      fr: "Bonjour ! Je suis Phantom AI. Posez-moi vos questions simplement sur la peau, les routines CeraVe, les sérums, le yoga facial ou l'alimentation !"
+    },
+    casual: {
+      en: "You're all set! Whenever you're ready, feel free to ask me about your daily skin routine, serums, face yoga poses, or skin-healthy foods.",
+      hi: "जी बिल्कुल! जब भी चाहें, मुझसे अपने दैनिक स्किन रूटीन, सीरम, फेस योगा या त्वचा के लिए सही आहार के बारे में पूछ सकते हैं।",
+      bho: "जी ठीक बा! जब मन करे, हमसे अपना रोज के स्किन रूटीन, सीरम, फेस योगा या बढ़िया खाना के बारे में पूछीं।",
+      es: "¡Perfecto! Cuando quieras, pregúntame sobre tu rutina diaria, sérums, posturas de yoga facial o alimentos saludables para tu piel.",
+      fr: "Parfait ! Quand vous voulez, posez-moi vos questions sur votre routine, les sérums, le yoga facial ou l'alimentation saine pour la peau."
+    },
+    creator: {
+      en: "I'm Phantom AI, built under Team TechPhantom by Vineet Mishra.",
+      hi: "मैं Phantom AI हूँ, जिसे Team TechPhantom के तहत Vineet Mishra ने बनाया है।",
+      bho: "हम Phantom AI बानी, जेकरा के Team TechPhantom के तहत Vineet Mishra बनवले बाड़न।",
+      es: "Soy Phantom AI, desarrollado bajo Team TechPhantom por Vineet Mishra.",
+      fr: "Je suis Phantom AI, développé sous Team TechPhantom par Vineet Mishra."
     },
     acne: {
       en: "For pimples and oily skin: 1) Wash 30 seconds with CeraVe Foaming Cleanser (never scrub hard). 2) Apply a thin layer of Blemish Control Gel at night. 3) Wear oil-free moisturizer + CeraVe AM SPF 50 every morning, and eat zinc-rich foods like pumpkin seeds & lentils while limiting sugary drinks!",
@@ -4032,6 +4046,12 @@
     const q = rawText.trim().toLowerCase();
     const lang = state.lang;
 
+    const creatorPattern =
+      /(who made|who created|who built|who developed|who owns|developer|creator|owner|vineet|techphantom|kisne banaya|kaun banaya|quién te creó|qui t'a créé)/i;
+    if (creatorPattern.test(q)) {
+      return { text: PHANTOM_REPLIES.creator[lang] || PHANTOM_REPLIES.creator.en, isRefusal: false };
+    }
+
     const offTopicPattern =
       /\b(python|javascript|java|html|css|react|sql|code|coding|program|algorithm|bug|linux|server|math|calculus|algebra|equation|solve|calculate|integral|derivative|movie|film|netflix|song|music|lyrics|cricket|football|soccer|ipl|fifa|politics|election|president|minister|government|bitcoin|crypto|stock|recipe|cook|pizza|biryani|joke|poem|story|horoscope|homework|essay|capital of|who won)\b/i;
     const pureMathPattern = /^[\d\s+\-*/^=()=%.?]+$/;
@@ -4041,9 +4061,15 @@
     }
 
     const greetingPattern =
-      /^(hi|hello|hey|hii|namaste|pranam|hola|bonjour|salut|good morning|good evening|good afternoon|thanks|thank you|dhanyawad|shukriya|gracias|merci)[!.?\s]*$/i;
+      /^(hi|hello|hey|hii|namaste|pranam|hola|bonjour|salut|good morning|good evening|good afternoon|how are you|what's up|whats up)[!.?\s]*$/i;
     if (greetingPattern.test(q)) {
       return { text: PHANTOM_REPLIES.greeting[lang] || PHANTOM_REPLIES.greeting.en, isRefusal: false };
+    }
+
+    const casualPattern =
+      /^(ok|okay|k|kk|thanks|thank you|thx|ty|cool|great|nice|awesome|got it|sure|yes|no|alright|fine|what happened|kya hua|ka bhail|dhanyawad|shukriya|gracias|merci)[!.?\s]*$/i;
+    if (casualPattern.test(q)) {
+      return { text: PHANTOM_REPLIES.casual[lang] || PHANTOM_REPLIES.casual.en, isRefusal: false };
     }
 
     const domainKeywords = [
@@ -4129,7 +4155,7 @@
 
     if (canCallServerless) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -4146,7 +4172,7 @@
           const data = await res.json();
           if (data && typeof data.reply === "string" && data.reply.trim()) {
             replyText = data.reply.trim();
-            isRefusal = /^not my business!/i.test(replyText);
+            isRefusal = /dedicated skin health/i.test(replyText);
           }
         }
       } catch {
