@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DERMA-NOVA | CeraVe Skin Intelligence</title>
+  <meta name="description" content="DERMA-NOVA by CeraVe Skin Intelligence: Smart face scanning, everyday skin care guides, vitamins &amp; serums, skin diet tips, and Phantom AI guidance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Ambient Futuristic Background -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-sapphire"></div>
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="hex-grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Full-Width Glass Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <!-- Interactive Custom Hexagonal SVG Emblem & Brand -->
+      <a href="#home" class="brand-logo-link" id="navbarBrandLogo" data-view="home" aria-label="DERMA-NOVA CeraVe Skin Intelligence Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="emblem-svg">
+            <defs>
+              <linearGradient id="novaOuterGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00F0FF" />
+                <stop offset="55%" stop-color="#0077CC" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+              <linearGradient id="novaCoreGrad" x1="14" y1="12" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#0077CC" stop-opacity="0.85" />
+              </linearGradient>
+              <filter id="novaGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="rgba(11, 17, 32, 0.92)" stroke="url(#novaOuterGrad)" stroke-width="2.2" filter="url(#novaGlow)" />
+            <polygon points="24,10 35.5,16.7 35.5,31.3 24,38 12.5,31.3 12.5,16.7" fill="rgba(0, 119, 204, 0.16)" stroke="#00F0FF" stroke-opacity="0.5" stroke-width="1.2" />
+            <path d="M24 15C24 15 30 21.5 30 26.2C30 29.5 27.3 32.2 24 32.2C20.7 32.2 18 29.5 18 26.2C18 21.5 24 15 24 15Z" fill="url(#novaCoreGrad)" stroke="#E0FCFF" stroke-width="1" />
+            <circle cx="24" cy="3" r="1.8" fill="#00F0FF" />
+            <circle cx="42" cy="13.5" r="1.6" fill="#0077CC" />
+            <circle cx="42" cy="34.5" r="1.6" fill="#10B981" />
+            <circle cx="6" cy="34.5" r="1.6" fill="#0077CC" />
+            <circle cx="6" cy="13.5" r="1.6" fill="#00F0FF" />
+          </svg>
+        </div>
+        <div class="brand-text-group">
+          <span class="brand-title">DERMA-NOVA</span>
+          <span class="brand-subtitle" data-i18n="brand.sub">CeraVe Skin Intelligence</span>
+        </div>
+      </a>
+
+      <!-- Primary Desktop Tabbed View Navigation -->
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-view="home" data-i18n="nav.home">Home</a>
+        <a href="#face-scan" class="nav-link nav-cta-scan" data-view="face-scan">
+          <span class="nav-scan-dot" aria-hidden="true"></span>
+          <span data-i18n="nav.faceScan">Face Scan AI</span>
+        </a>
+        <a href="#skin-issues" class="nav-link" data-view="skin-issues" data-i18n="nav.skinIssues">Issues &amp; Solutions</a>
+        <a href="#vitamins-serums" class="nav-link" data-view="vitamins-serums" data-i18n="nav.vitamins">Vitamins &amp; Serums</a>
+        <a href="#skin-diet" class="nav-link" data-view="skin-diet" data-i18n="nav.diet">Skin Diet &amp; Foods</a>
+        <a href="#face-yoga" class="nav-link" data-view="face-yoga" data-i18n="nav.faceYoga">Face Yoga &amp; Exercises</a>
+      </nav>
+
+      <!-- Header Right Controls: Language Dropdown + Mobile Menu Toggle -->
+      <div class="header-right">
+        <div class="lang-dropdown" id="langDropdown">
+          <button
+            type="button"
+            class="lang-trigger"
+            id="langTriggerBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Select language"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span class="lang-trigger-label" data-i18n="nav.language">Language</span>
+            <span class="lang-current-pill" id="langCurrentCode">EN</span>
+            <svg class="icon-xs chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Languages">
+            <li><button type="button" class="lang-option active" role="option" aria-selected="true" data-lang="en"><span>English</span><span class="lang-tag">EN</span></button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="hi"><span>हिन्दी (Hindi)</span><span class="lang-tag">HI</span></button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="bho"><span>भोजपुरी (Bhojpuri)</span><span class="lang-tag">BHO</span></button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="es"><span>Español</span><span class="lang-tag">ES</span></button></li>
+            <li><button type="button" class="lang-option" role="option" aria-selected="false" data-lang="fr"><span>Français</span><span class="lang-tag">FR</span></button></li>
+          </ul>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <a href="#home" class="mobile-nav-link active" data-view="home" data-i18n="nav.home">Home</a>
+      <a href="#face-scan" class="mobile-nav-link highlight" data-view="face-scan" data-i18n="nav.faceScan">Face Scan AI</a>
+      <a href="#skin-issues" class="mobile-nav-link" data-view="skin-issues" data-i18n="nav.skinIssues">Issues &amp; Solutions</a>
+      <a href="#vitamins-serums" class="mobile-nav-link" data-view="vitamins-serums" data-i18n="nav.vitamins">Vitamins &amp; Serums</a>
+      <a href="#skin-diet" class="mobile-nav-link" data-view="skin-diet" data-i18n="nav.diet">Skin Diet &amp; Foods</a>
+      <a href="#face-yoga" class="mobile-nav-link" data-view="face-yoga" data-i18n="nav.faceYoga">Face Yoga &amp; Exercises</a>
+    </div>
+  </header>
+
+  <main class="views-stage" id="viewsStage">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: HOME (HERO + INTERACTIVE HEX EMBLEM + LIVE SKIN WEATHER)    -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="app-view active" data-view-panel="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="badge-glow-dot"></span>
+              <span data-i18n="hero.badge">CeraVe Skin Intelligence • Everyday Care Made Easy</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero.title">
+              Smart Daily Skincare, Built for Real Life.
+            </h1>
+
+            <p class="hero-desc" data-i18n="hero.desc">
+              No confusing labels or complex routines. Scan your face in seconds, understand what your skin needs today, and get clear morning-and-night steps powered by 3 Essential Ceramides.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#face-scan" class="btn-neon-primary" id="heroScanCta" data-view="face-scan">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <circle cx="12" cy="11" r="3" />
+                  <path d="M8 17c1.2-1.6 2.7-2.2 4-2.2s2.8.6 4 2.2" />
+                </svg>
+                <span data-i18n="hero.ctaScan">Scan Your Face Now</span>
+              </a>
+
+              <a href="#skin-issues" class="btn-glass-secondary" id="heroExploreCta" data-view="skin-issues">
+                <span data-i18n="hero.ctaExplore">Explore Skin Solutions</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-trust-pills">
+              <span class="trust-pill">
+                <svg class="icon-xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.trust1">100% On-Device Privacy</span>
+              </span>
+              <span class="trust-pill">
+                <svg class="icon-xs text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.trust2">3 Essential Ceramides</span>
+              </span>
+              <span class="trust-pill">
+                <svg class="icon-xs text-sapphire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="hero.trust3">Simple 3-Step Guides</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Living Interactive Hexagonal DERMA Emblem + 3 Ceramides Telemetry Card -->
+          <div class="hero-holo-stage">
+            <div class="holo-card spotlight-card" id="livingHexCard">
+              <div class="holo-interactive-stage" id="hexInteractiveZone">
+                <!-- Expanding Neon Sonar Rings (activated on hover/click) -->
+                <div class="sonar-ring sonar-1" aria-hidden="true"></div>
+                <div class="sonar-ring sonar-2" aria-hidden="true"></div>
+                <div class="sonar-ring sonar-3" aria-hidden="true"></div>
+
+                <!-- Structural Orbital Rings -->
+                <div class="holo-ring ring-outer" aria-hidden="true"></div>
+                <div class="holo-ring ring-middle" aria-hidden="true"></div>
+
+                <!-- Clickable Central Hexagon Drop Emblem -->
+                <button
+                  type="button"
+                  class="holo-core-btn"
+                  id="btnHexEmblem"
+                  aria-label="Inspect 3 Essential Ceramides Live Telemetry"
+                >
+                  <svg viewBox="0 0 120 120" fill="none" class="holo-hex-svg">
+                    <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" stroke="url(#holoGrad)" stroke-width="2.4" fill="rgba(0, 240, 255, 0.06)" />
+                    <polygon points="60,24 91,42 91,78 60,96 29,78 29,42" stroke="#0077CC" stroke-opacity="0.8" stroke-width="1.6" fill="rgba(0, 119, 204, 0.12)" />
+                    <path d="M60 39C60 39 73 53 73 63C73 70.2 67.2 76 60 76C52.8 76 47 70.2 47 63C47 53 60 39 60 39Z" fill="url(#holoDropGrad)" />
+                    <defs>
+                      <linearGradient id="holoGrad" x1="14" y1="8" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00F0FF" />
+                        <stop offset="1" stop-color="#10B981" />
+                      </linearGradient>
+                      <linearGradient id="holoDropGrad" x1="47" y1="39" x2="73" y2="76" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#00F0FF" />
+                        <stop offset="1" stop-color="#0077CC" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <span class="hex-tap-hint" data-i18n="hero.hexHint">Tap Emblem</span>
+                </button>
+
+                <!-- 4 Interactive Micro-Hotspots Around the Hexagon -->
+                <button type="button" class="hex-hotspot spot-tl active" data-ceramide="eop" aria-label="Ceramide 1 EOP">
+                  <span class="hotspot-dot"></span><span>EOP</span>
+                </button>
+                <button type="button" class="hex-hotspot spot-tr" data-ceramide="np" aria-label="Ceramide 3 NP">
+                  <span class="hotspot-dot"></span><span>NP</span>
+                </button>
+                <button type="button" class="hex-hotspot spot-bl" data-ceramide="ap" aria-label="Ceramide 6-II AP">
+                  <span class="hotspot-dot"></span><span>AP</span>
+                </button>
+                <button type="button" class="hex-hotspot spot-br" data-ceramide="mve" aria-label="MVE 24H Delivery Tech">
+                  <span class="hotspot-dot"></span><span>MVE</span>
+                </button>
+              </div>
+
+              <!-- 3 Essential Ceramides Live Telemetry Card (Interactive Inside Emblem Card) -->
+              <div class="ceramide-telemetry-card" id="ceramideTelemetryCard" aria-live="polite">
+                <div class="telemetry-card-head">
+                  <span class="telemetry-live-pill">
+                    <span class="live-dot"></span>
+                    <span data-i18n="hero.telemetryTitle">3 Essential Ceramides Live Telemetry</span>
+                  </span>
+                  <button type="button" class="btn-cycle-ceramide" id="btnCycleCeramide" data-i18n="hero.cycleBtn">Next ↻</button>
+                </div>
+                <div class="telemetry-tabs" role="tablist" aria-label="Ceramide Components">
+                  <button type="button" class="tel-tab active" data-ceramide="eop">EOP</button>
+                  <button type="button" class="tel-tab" data-ceramide="np">NP</button>
+                  <button type="button" class="tel-tab" data-ceramide="ap">AP</button>
+                  <button type="button" class="tel-tab" data-ceramide="mve">MVE</button>
+                </div>
+                <div class="telemetry-detail" id="ceramideTelemetryDetail">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Local Skin Weather Bar -->
+        <div class="climate-bar spotlight-card" id="climateBar">
+          <div class="climate-header-row">
+            <div class="climate-title-wrap">
+              <span class="live-indicator">
+                <span class="live-dot"></span>
+                <span data-i18n="weather.liveTag">LIVE SKIN WEATHER</span>
+              </span>
+              <span class="climate-location" id="weatherLocationName" data-i18n="weather.locDefault">Local Climate Check</span>
+            </div>
+            <button type="button" class="btn-mini-glass" id="btnDetectLocation">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span data-i18n="weather.useMyLoc">Use My Location</span>
+            </button>
+          </div>
+
+          <div class="climate-body">
+            <div class="climate-metrics">
+              <div class="climate-metric">
+                <span class="metric-label" data-i18n="weather.uvLabel">UV Index</span>
+                <strong class="metric-value text-cyan" id="weatherUvValue">--</strong>
+              </div>
+              <div class="climate-metric">
+                <span class="metric-label" data-i18n="weather.humidityLabel">Humidity</span>
+                <strong class="metric-value text-emerald" id="weatherHumidityValue">--</strong>
+              </div>
+              <div class="climate-metric">
+                <span class="metric-label" data-i18n="weather.tempLabel">Temperature</span>
+                <strong class="metric-value" id="weatherTempValue">--</strong>
+              </div>
+            </div>
+
+            <div class="climate-advice-box">
+              <div class="advice-icon" aria-hidden="true">
+                <svg class="icon-md text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" /><path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" /><path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              </div>
+              <div>
+                <span class="advice-kicker" data-i18n="weather.adviceTitle">How Today's Weather Affects Your Skin</span>
+                <p class="advice-text" id="weatherSkinAdvice" data-i18n="weather.loading">Checking your local UV and air moisture...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tightly Aligned Hub Navigation Grid -->
+        <div class="home-hub-grid">
+          <button type="button" class="hub-card spotlight-card" data-view="face-scan">
+            <span class="hub-kicker text-cyan">01 • AI SCANNER</span>
+            <h3 data-i18n="hub.card1Title">Face Scan AI</h3>
+            <p data-i18n="hub.card1Desc">Scan your webcam or selfie for instant skin type, hydration, and food tips.</p>
+          </button>
+          <button type="button" class="hub-card spotlight-card" data-view="skin-issues">
+            <span class="hub-kicker text-emerald">02 • CONCERNS</span>
+            <h3 data-i18n="hub.card2Title">Issues &amp; Solutions</h3>
+            <p data-i18n="hub.card2Desc">Fix pimples, dryness, dark spots, redness, or dandruff with 3 simple steps.</p>
+          </button>
+          <button type="button" class="hub-card spotlight-card" data-view="vitamins-serums">
+            <span class="hub-kicker text-sapphire">03 • INGREDIENTS</span>
+            <h3 data-i18n="hub.card3Title">Vitamins &amp; Serums</h3>
+            <p data-i18n="hub.card3Desc">Learn what Vitamin C, Niacinamide, and Retinol do—and what pairs safely.</p>
+          </button>
+          <button type="button" class="hub-card spotlight-card" data-view="skin-diet">
+            <span class="hub-kicker text-emerald">04 • NUTRITION</span>
+            <h3 data-i18n="hub.card4Title">Skin Diet &amp; Foods</h3>
+            <p data-i18n="hub.card4Desc">Everyday foods to eat for clear, calm skin and items best to limit.</p>
+          </button>
+          <button type="button" class="hub-card spotlight-card" data-view="face-yoga">
+            <span class="hub-kicker text-cyan">05 • CIRCULATION</span>
+            <h3 data-i18n="hub.card5Title">Face Yoga &amp; Exercises</h3>
+            <p data-i18n="hub.card5Desc">6 guided poses with 60s practice timers for natural glow and puffiness relief.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SMART AI SKIN ANALYSER (FACE SCAN AI)                       -->
+    <!-- =================================================================== -->
+    <section id="view-face-scan" class="app-view" data-view-panel="face-scan">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="scan.kicker">AI FACE &amp; SKIN CHECK</span>
+          <h2 class="section-title" data-i18n="scan.title">Smart AI Skin Analyser</h2>
+          <p class="section-sub" data-i18n="scan.subtitle">
+            Use your webcam, upload any clear selfie or portrait photo, or test with our sample face. Our smart face detector frames your face and builds your routine &amp; skin diet card.
+          </p>
+        </div>
+
+        <!-- Interactive Fitzpatrick Skin Phototype Selector (Types I - VI) -->
+        <div class="fitzpatrick-selector-card glass-card spotlight-card" id="fitzpatrickSelectorCard">
+          <div class="fitz-head-row">
+            <div>
+              <span class="fitz-kicker" data-i18n="fitz.kicker">MELANIN &amp; SUN CALIBRATION</span>
+              <h3 class="fitz-title" data-i18n="fitz.title">Select Your Fitzpatrick Skin Tone (Type I – VI)</h3>
+            </div>
+            <button type="button" class="fitz-auto-btn active" id="btnFitzAutoDetect" aria-pressed="true">
+              <span class="live-dot"></span>
+              <span data-i18n="fitz.autoBtn">Auto-Detect from Scan</span>
+            </button>
+          </div>
+
+          <div class="fitz-swatches-grid" id="fitzSwatchesGrid" role="radiogroup" aria-label="Fitzpatrick Skin Types I to VI">
+            <!-- Populated dynamically in app.js -->
+          </div>
+
+          <div class="fitz-active-banner" id="fitzActiveBanner" aria-live="polite">
+            <!-- Populated dynamically in app.js -->
+          </div>
+        </div>
+
+        <div class="scan-workspace">
+          <!-- Left: Futuristic Scanner Viewport & Controls -->
+          <div class="scanner-panel glass-card spotlight-card">
+            <div class="scanner-controls-bar">
+              <button type="button" class="btn-scan-mode active" id="btnStartCamera">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 7l-7 5 7 5V7z" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                <span data-i18n="scan.btnCamera">Live Webcam</span>
+              </button>
+
+              <label class="btn-scan-mode" for="skinFileInput">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span data-i18n="scan.btnUpload">Upload Photo</span>
+                <input type="file" id="skinFileInput" accept="image/*" hidden />
+              </label>
+
+              <button type="button" class="btn-scan-mode btn-sample-glow" id="btnTrySampleFace">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M6 20v-1a6 6 0 0 1 12 0v1" />
+                </svg>
+                <span data-i18n="scan.btnSample">Try Sample Face</span>
+              </button>
+            </div>
+
+            <!-- Interactive Dropzone / Video / Preview Canvas -->
+            <div class="scanner-viewport" id="scannerViewport">
+              <div class="viewport-placeholder" id="viewportPlaceholder">
+                <div class="placeholder-reticle">
+                  <svg class="icon-xl text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                    <circle cx="12" cy="10" r="3" />
+                    <path d="M7 18c1.3-2 3-3 5-3s3.7 1 5 3" />
+                  </svg>
+                </div>
+                <h3 data-i18n="scan.dropTitle">Drop a Selfie or Start Live Camera</h3>
+                <p data-i18n="scan.dropSub">Works even with large backgrounds—just keep your face centered in clear light.</p>
+              </div>
+
+              <video id="webcamVideo" class="viewport-media hidden" autoplay playsinline muted></video>
+              <canvas id="previewCanvas" class="viewport-media hidden"></canvas>
+              <canvas id="analysisCanvas" class="hidden"></canvas>
+
+              <!-- Animated Glowing Cyan Targeting Bounding Box -->
+              <div class="face-target-box hidden" id="faceTargetBox" aria-hidden="true">
+                <span class="target-corner tc-tl"></span>
+                <span class="target-corner tc-tr"></span>
+                <span class="target-corner tc-bl"></span>
+                <span class="target-corner tc-br"></span>
+                <span class="target-label" id="faceTargetLabel">FACE LOCKED</span>
+              </div>
+
+              <!-- Corner HUD Brackets -->
+              <div class="hud-corner tl" aria-hidden="true"></div>
+              <div class="hud-corner tr" aria-hidden="true"></div>
+              <div class="hud-corner bl" aria-hidden="true"></div>
+              <div class="hud-corner br" aria-hidden="true"></div>
+
+              <!-- Futuristic Laser Grid Scan Overlay -->
+              <div class="laser-scan-overlay hidden" id="laserScanOverlay" aria-hidden="true">
+                <div class="laser-grid"></div>
+                <div class="laser-beam"></div>
+                <div class="laser-status-pill" id="laserStatusText">Scanning skin barrier...</div>
+              </div>
+            </div>
+
+            <div class="scanner-footer-actions">
+              <div class="camera-action-group hidden" id="cameraActionGroup">
+                <button type="button" class="btn-neon-primary" id="btnCaptureScan">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+                  </svg>
+                  <span data-i18n="scan.captureBtn">Capture &amp; Analyse Skin</span>
+                </button>
+                <button type="button" class="btn-glass-secondary" id="btnStopCamera">
+                  <span data-i18n="scan.stopCamBtn">Stop Camera</span>
+                </button>
+              </div>
+
+              <div class="privacy-note" id="scanPrivacyNote">
+                <svg class="icon-xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span data-i18n="scan.privacy">Processed right inside your browser. Your photo never leaves your device.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Validation Alert / Personalized Skin Report + Diet Card -->
+          <div class="scan-results-column">
+            <div class="invalid-alert-card hidden" id="invalidImageAlert" role="alert">
+              <div class="alert-icon-badge">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <div class="alert-copy">
+                <span class="alert-tag" data-i18n="scan.invalidTag">FACE VALIDATION BLOCKED</span>
+                <h3 class="alert-message" id="invalidAlertTitle" data-i18n="scan.invalidMsg">
+                  Invalid Image Detected: Please upload or scan a clear photo of a human face or skin only.
+                </h3>
+                <p class="alert-reason" id="invalidAlertReason"></p>
+              </div>
+            </div>
+
+            <div class="results-placeholder-card glass-card spotlight-card" id="resultsIdleCard">
+              <div class="idle-badge" data-i18n="scan.idleBadge">READY FOR SCAN</div>
+              <h3 data-i18n="scan.idleTitle">What Your Skin Scan Tells You</h3>
+              <p class="idle-desc" data-i18n="scan.idleDesc">
+                Once a human face or skin area is locked in the center portrait zone, DERMA-NOVA creates your instant care plan:
+              </p>
+              <ul class="idle-feature-list">
+                <li>
+                  <span class="dot-cyan"></span>
+                  <span data-i18n="scan.idleItem1"><strong>Your Skin Type:</strong> Dry, Oily, Balanced, or Sensitive.</span>
+                </li>
+                <li>
+                  <span class="dot-emerald"></span>
+                  <span data-i18n="scan.idleItem2"><strong>Hydration &amp; Barrier Score:</strong> Easy 0–100 health reading.</span>
+                </li>
+                <li>
+                  <span class="dot-sapphire"></span>
+                  <span data-i18n="scan.idleItem3"><strong>CeraVe Match &amp; Food Guide:</strong> Products plus What to Eat &amp; Avoid.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="scan-result-card glass-card spotlight-card hidden" id="scanResultCard">
+              <div class="result-top-row">
+                <div>
+                  <span class="verified-face-badge">
+                    <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span id="resDetectorBadge" data-i18n="scan.verifiedBadge">Human Face / Skin Verified</span>
+                  </span>
+                  <h3 class="result-heading" data-i18n="scan.resultTitle">Your 4-Pillar Skin Plan</h3>
+                </div>
+                <button type="button" class="btn-mini-glass" id="btnResetScan" data-i18n="scan.scanAgain">New Scan</button>
+              </div>
+
+              <!-- 4-Pillar Filter Tabs -->
+              <div class="pillar-tabs" id="scanPillarTabs" role="tablist" aria-label="Scan Report Pillars">
+                <button type="button" class="pillar-tab active" data-pillar="all" data-i18n="scan.pillarAll">All 4 Pillars</button>
+                <button type="button" class="pillar-tab" data-pillar="1" data-i18n="scan.pillar1Tab">1. Skin &amp; Melanin</button>
+                <button type="button" class="pillar-tab" data-pillar="2" data-i18n="scan.pillar2Tab">2. AM &amp; PM Routine</button>
+                <button type="button" class="pillar-tab" data-pillar="3" data-i18n="scan.pillar3Tab">3. Diet Card</button>
+                <button type="button" class="pillar-tab" data-pillar="4" data-i18n="scan.pillar4Tab">4. Face Yoga</button>
+              </div>
+
+              <!-- PILLAR 1: SKIN & MELANIN PROFILE -->
+              <div class="report-pillar" data-pillar-panel="1">
+                <div class="pillar-header-tag" data-i18n="scan.pillar1Head">PILLAR 1 • SKIN &amp; MELANIN PROFILE</div>
+                <div class="result-metrics-grid">
+                  <div class="result-metric-box">
+                    <span class="r-label" data-i18n="scan.metricType">Skin Type</span>
+                    <strong class="r-value text-cyan" id="resSkinType">--</strong>
+                  </div>
+                  <div class="result-metric-box">
+                    <span class="r-label" data-i18n="scan.metricHydration">Hydration Score</span>
+                    <strong class="r-value text-emerald" id="resHydrationScore">--</strong>
+                    <div class="score-bar-track"><div class="score-bar-fill emerald" id="resHydrationBar"></div></div>
+                  </div>
+                  <div class="result-metric-box">
+                    <span class="r-label" data-i18n="scan.metricBarrier">Barrier Health</span>
+                    <strong class="r-value" id="resBarrierHealth">--</strong>
+                    <div class="score-bar-track"><div class="score-bar-fill cyan" id="resBarrierBar"></div></div>
+                  </div>
+                </div>
+                <div class="melanin-profile-box" id="resMelaninBox"></div>
+                <p class="result-plain-summary" id="resPlainSummary"></p>
+              </div>
+
+              <!-- PILLAR 2: COMPLETE MORNING (AM) & NIGHT (PM) CERAVE ROUTINE -->
+              <div class="report-pillar" data-pillar-panel="2">
+                <div class="pillar-header-tag" data-i18n="scan.pillar2Head">PILLAR 2 • COMPLETE MORNING (AM) &amp; NIGHT (PM) CERAVE ROUTINE</div>
+                <div class="scan-ampm-grid" id="resAmPmRoutineGrid"></div>
+              </div>
+
+              <!-- PILLAR 3: PERSONALIZED WHAT TO EAT & AVOID DIET CARD -->
+              <div class="report-pillar" data-pillar-panel="3">
+                <div class="pillar-header-tag text-emerald" data-i18n="scan.pillar3Head">PILLAR 3 • PERSONALIZED SKIN DIET CARD</div>
+                <div class="scan-diet-card" id="resDietCard">
+                  <h4 class="scan-diet-title" data-i18n="scan.dietCardTitle">What to Eat &amp; Avoid for Your Skin</h4>
+                  <div class="scan-diet-cols">
+                    <div class="diet-mini-col eat">
+                      <span class="diet-col-badge text-emerald" data-i18n="scan.eatLabel">✓ Eat More</span>
+                      <ul id="resEatList"></ul>
+                    </div>
+                    <div class="diet-mini-col avoid">
+                      <span class="diet-col-badge text-red" data-i18n="scan.avoidLabel">✕ Limit</span>
+                      <ul id="resAvoidList"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PILLAR 4: MATCHED 5-MINUTE FACE YOGA ROUTINE -->
+              <div class="report-pillar" data-pillar-panel="4">
+                <div class="pillar-header-tag" data-i18n="scan.pillar4Head">PILLAR 4 • YOUR MATCHED 5-MINUTE FACE YOGA ROUTINE</div>
+                <div class="scan-yoga-list" id="resMatchedYogaList"></div>
+              </div>
+
+              <div class="result-cta-row">
+                <button type="button" class="btn-neon-primary btn-sm" id="btnSyncToDailyRoutine">
+                  <span data-i18n="scan.applyRoutineBtn">Open My Daily Routine</span>
+                </button>
+                <button type="button" class="btn-mini-glass" id="btnOpenDietFromScan" data-view="skin-diet">
+                  <span data-i18n="scan.fullDietBtn">Full Skin Diet Guide →</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: ISSUES & SOLUTIONS + DAILY ROUTINE CHECKLIST                -->
+    <!-- =================================================================== -->
+    <section id="view-skin-issues" class="app-view" data-view-panel="skin-issues">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="issues.kicker">EVERYDAY SKIN HELP</span>
+          <h2 class="section-title" data-i18n="issues.title">Issues &amp; Simple CeraVe Solutions</h2>
+          <p class="section-sub" data-i18n="issues.subtitle">
+            Pick what bothers your skin most. See why it happens in plain words, exact CeraVe products, and your Morning &amp; Night routine steps.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter skin issues">
+          <button type="button" class="filter-pill active" data-filter="all" data-i18n="issues.filterAll">All Concerns</button>
+          <button type="button" class="filter-pill" data-filter="face" data-i18n="issues.filterFace">Face &amp; Pores</button>
+          <button type="button" class="filter-pill" data-filter="barrier" data-i18n="issues.filterBarrier">Dryness &amp; Redness</button>
+          <button type="button" class="filter-pill" data-filter="scalp" data-i18n="issues.filterScalp">Scalp &amp; Hair</button>
+        </div>
+
+        <div class="issues-grid" id="issuesGrid"></div>
+        <div class="solution-breakdown glass-card spotlight-card" id="solutionBreakdown" aria-live="polite"></div>
+
+        <!-- Integrated Daily Routine Checklist inside Issues & Solutions -->
+        <div class="routine-controls-wrap glass-card spotlight-card" id="routineSectionCard">
+          <div class="routine-section-head">
+            <div>
+              <span class="section-kicker" data-i18n="routine.kicker">MORNING &amp; NIGHT CHECKLIST</span>
+              <h3 class="routine-subhead" data-i18n="routine.title">Daily 3-Step Routine Tracker</h3>
+            </div>
+            <div class="time-toggle" role="tablist" aria-label="Routine time of day">
+              <button type="button" class="time-tab active" id="btnRoutineAm" data-time="am" role="tab" aria-selected="true">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="4" /><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/>
+                </svg>
+                <span data-i18n="routine.amTab">Morning (Protect)</span>
+              </button>
+              <button type="button" class="time-tab" id="btnRoutinePm" data-time="pm" role="tab" aria-selected="false">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span data-i18n="routine.pmTab">Night (Repair)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="routine-focus-group" id="routineFocusGroup" role="group" aria-label="Choose skin goal">
+            <button type="button" class="focus-chip active" data-goal="balanced" data-i18n="routine.goalBalanced">Balanced Care</button>
+            <button type="button" class="focus-chip" data-goal="oily" data-i18n="routine.goalOily">Oily &amp; Pimples</button>
+            <button type="button" class="focus-chip" data-goal="dry" data-i18n="routine.goalDry">Dry &amp; Tight</button>
+            <button type="button" class="focus-chip" data-goal="sensitive" data-i18n="routine.goalSensitive">Redness &amp; Gentle</button>
+          </div>
+
+          <div class="routine-progress-strip">
+            <span id="routineProgressLabel" data-i18n="routine.progressHint">0 of 3 steps completed today</span>
+            <div class="routine-progress-track">
+              <div class="routine-progress-fill" id="routineProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="routine-steps-grid" id="routineStepsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: VITAMINS & SERUMS                                           -->
+    <!-- =================================================================== -->
+    <section id="view-vitamins-serums" class="app-view" data-view-panel="vitamins-serums">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="vitamins.kicker">SMART INGREDIENT GUIDE</span>
+          <h2 class="section-title" data-i18n="vitamins.title">Vitamins &amp; Serums Made Simple</h2>
+          <p class="section-sub" data-i18n="vitamins.subtitle">
+            Understand what popular skin vitamins and active serums actually do in plain language, when to apply them, and which ones mix safely together.
+          </p>
+        </div>
+
+        <div class="vitamins-grid" id="vitaminsGrid">
+          <!-- Populated dynamically in app.js -->
+        </div>
+
+        <!-- Interactive Safe Serum Pairing Checker -->
+        <div class="pairing-checker glass-card spotlight-card">
+          <div class="pairing-head">
+            <span class="section-kicker kicker-emerald" data-i18n="vitamins.pairBadge">SAFE LAYERING CHECKER</span>
+            <h3 data-i18n="vitamins.pairTitle">Can I Mix These Two Together?</h3>
+            <p data-i18n="vitamins.pairSub">Pick any two ingredients to check if they are safe together or best used at different times.</p>
+          </div>
+
+          <div class="pairing-controls">
+            <select id="serumSelectA" class="pairing-select" aria-label="First ingredient">
+              <option value="vitc">Vitamin C</option>
+              <option value="niacinamide">Niacinamide (Vitamin B3)</option>
+              <option value="hyaluronic">Hyaluronic Acid</option>
+              <option value="retinol">Retinol (Vitamin A)</option>
+              <option value="salicylic">Salicylic Acid (BHA)</option>
+              <option value="ceramides">3 Essential Ceramides</option>
+            </select>
+            <span class="pairing-plus">+</span>
+            <select id="serumSelectB" class="pairing-select" aria-label="Second ingredient">
+              <option value="niacinamide">Niacinamide (Vitamin B3)</option>
+              <option value="vitc">Vitamin C</option>
+              <option value="hyaluronic">Hyaluronic Acid</option>
+              <option value="retinol" selected>Retinol (Vitamin A)</option>
+              <option value="salicylic">Salicylic Acid (BHA)</option>
+              <option value="ceramides">3 Essential Ceramides</option>
+            </select>
+          </div>
+
+          <div class="pairing-result-box" id="pairingResultBox" aria-live="polite">
+            <!-- Populated dynamically in app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: SKIN DIET & FOODS                                           -->
+    <!-- =================================================================== -->
+    <section id="view-skin-diet" class="app-view" data-view-panel="skin-diet">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker kicker-emerald" data-i18n="diet.kicker">INSIDE-OUT SKIN NUTRITION</span>
+          <h2 class="section-title" data-i18n="diet.title">Skin Diet &amp; Everyday Foods</h2>
+          <p class="section-sub" data-i18n="diet.subtitle">
+            What you put on your plate shows on your face. Pick your skin goal to see the best everyday foods to eat and what to keep in moderation.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="dietFilterBar" role="tablist" aria-label="Filter diet by skin goal">
+          <button type="button" class="filter-pill active" data-diet-goal="all" data-i18n="diet.goalAll">All Skin Goals</button>
+          <button type="button" class="filter-pill" data-diet-goal="acne" data-i18n="diet.goalAcne">Clear Pimples &amp; Oil</button>
+          <button type="button" class="filter-pill" data-diet-goal="dry" data-i18n="diet.goalDry">Deep Hydration</button>
+          <button type="button" class="filter-pill" data-diet-goal="glow" data-i18n="diet.goalGlow">Even Glow &amp; Spots</button>
+          <button type="button" class="filter-pill" data-diet-goal="calm" data-i18n="diet.goalCalm">Calm Redness</button>
+        </div>
+
+        <div class="diet-columns-grid">
+          <div class="diet-panel glass-card spotlight-card">
+            <div class="diet-panel-head">
+              <span class="diet-pill eat-pill" data-i18n="diet.eatBadge">EAT MORE OFTEN</span>
+              <h3 data-i18n="diet.eatTitle">Skin-Loving Everyday Foods</h3>
+            </div>
+            <div class="diet-items-list" id="dietEatGrid"></div>
+          </div>
+
+          <div class="diet-panel glass-card spotlight-card">
+            <div class="diet-panel-head">
+              <span class="diet-pill limit-pill" data-i18n="diet.avoidBadge">ENJOY IN MODERATION</span>
+              <h3 data-i18n="diet.avoidTitle">Foods That Can Trigger Breakouts or Dryness</h3>
+            </div>
+            <div class="diet-items-list" id="dietAvoidGrid"></div>
+          </div>
+        </div>
+
+        <!-- Daily Water & Skin Food Habit Bar -->
+        <div class="hydration-tracker-card glass-card spotlight-card">
+          <div>
+            <h3 data-i18n="diet.waterTitle">Daily Skin Hydration Counter</h3>
+            <p data-i18n="diet.waterDesc">Aim for 8 glasses of plain water a day to help skin stay bouncy and calm.</p>
+          </div>
+          <div class="water-controls">
+            <div class="water-glasses" id="waterGlassesRow" aria-label="Water glasses tracker"></div>
+            <span class="water-count-badge" id="waterCountLabel">4 / 8 glasses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: FACE YOGA & SKIN EXERCISES                                  -->
+    <!-- =================================================================== -->
+    <section id="view-face-yoga" class="app-view" data-view-panel="face-yoga">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="yoga.kicker">NATURAL GLOW &amp; LYMPHATIC CARE</span>
+          <h2 class="section-title" data-i18n="yoga.title">Face Yoga &amp; Skin Exercises</h2>
+          <p class="section-sub" data-i18n="yoga.subtitle">
+            Gentle daily poses and breathwork boost oxygen-rich blood flow, calm facial tension, and reduce morning puffiness. Always start with clean hands and a thin layer of moisturizer or oil for smooth glide.
+          </p>
+        </div>
+
+        <div class="yoga-grid" id="yogaGrid">
+          <!-- Populated dynamically in app.js with SVG diagrams + 60s guided timer -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- PERSISTENT FOOTER: TEAM TECHPHANTOM CREDITS + OFFICIAL HEALTH LINKS -->
+  <!-- =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Info + Team TechPhantom Credit Box -->
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand-row">
+            <svg viewBox="0 0 48 48" fill="none" class="footer-logo-svg" aria-hidden="true">
+              <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" fill="rgba(11, 17, 32, 0.9)" stroke="#00F0FF" stroke-width="2" />
+              <path d="M24 15C24 15 30 21.5 30 26.2C30 29.5 27.3 32.2 24 32.2C20.7 32.2 18 29.5 18 26.2C18 21.5 24 15 24 15Z" fill="#0077CC" stroke="#00F0FF" stroke-width="1" />
+            </svg>
+            <div>
+              <strong class="footer-brand-name">DERMA-NOVA</strong>
+              <span class="footer-brand-sub" data-i18n="brand.sub">CeraVe Skin Intelligence</span>
+            </div>
+          </div>
+          <p class="footer-desc" data-i18n="footer.brandDesc">
+            Making healthy daily skincare simple, approachable, and science-backed for everyone—powered by 3 Essential Ceramides.
+          </p>
+
+          <!-- Built By / Team TechPhantom Credits + Direct Email Compose -->
+          <div class="team-credit-card">
+            <span class="credit-kicker" data-i18n="footer.builtByTag">BUILT BY</span>
+            <strong class="credit-team" data-i18n="footer.teamName">Created &amp; Engineered by Team TechPhantom</strong>
+            <span class="credit-lead" data-i18n="footer.leadName">Lead Architect: Vineet Mishra</span>
+            <a
+              href="mailto:mishravineet4145@gmail.com?subject=Query%20Regarding%20DERMA-NOVA%20%7C%20Team%20TechPhantom"
+              class="credit-email-link"
+              title="Send an email directly to Vineet Mishra"
+            >
+              <svg class="icon-xs text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>mishravineet4145@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick App View Navigation -->
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer.navHeading">Quick Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#home" data-view="home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#face-scan" data-view="face-scan" data-i18n="nav.faceScan">Face Scan AI</a></li>
+            <li><a href="#skin-issues" data-view="skin-issues" data-i18n="nav.skinIssues">Issues &amp; Solutions</a></li>
+            <li><a href="#vitamins-serums" data-view="vitamins-serums" data-i18n="nav.vitamins">Vitamins &amp; Serums</a></li>
+            <li><a href="#skin-diet" data-view="skin-diet" data-i18n="nav.diet">Skin Diet &amp; Foods</a></li>
+            <li><a href="#face-yoga" data-view="face-yoga" data-i18n="nav.faceYoga">Face Yoga &amp; Exercises</a></li>
+          </ul>
+        </div>
+
+        <!-- Trusted Skin & Government Health Resources -->
+        <div class="footer-col footer-resources-col">
+          <h3 class="footer-heading" data-i18n="footer.resourcesHeading">Trusted Skin &amp; Government Health Resources</h3>
+          <ul class="footer-resource-links">
+            <li>
+              <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-xs text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span data-i18n="footer.linkWho">World Health Organization (WHO) Skin Health</span>
+                <svg class="icon-xs ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.aad.org/public" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-xs text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n="footer.linkAad">American Academy of Dermatology (AAD)</span>
+                <svg class="icon-xs ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.iadvl.org/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span data-i18n="footer.linkIadvl">Indian Association of Dermatologists (IADVL)</span>
+                <svg class="icon-xs ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                <span data-i18n="footer.linkMohfw">Ministry of Health &amp; Family Welfare (MoHFW India)</span>
+                <svg class="icon-xs ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cerave.com/skincare" target="_blank" rel="noopener noreferrer">
+                <svg class="icon-xs text-sapphire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <span data-i18n="footer.linkCerave">CeraVe Official Product Guide</span>
+                <svg class="icon-xs ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="medical-disclaimer" data-i18n="footer.disclaimer">
+          <strong>Medical Disclaimer:</strong> DERMA-NOVA provides everyday skincare guidance and product education to support your daily care routine. It does not diagnose medical conditions or replace advice from a certified doctor or dermatologist. Always consult a healthcare professional for severe, painful, or persistent skin concerns.
+        </p>
+        <p class="footer-copy">© 2026 DERMA-NOVA | Created &amp; Engineered by Team TechPhantom • Lead Architect: Vineet Mishra</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- FLOATING PHANTOM AI SKINCARE AGENT (BOTTOM-RIGHT GLOWING ORB)       -->
+  <!-- =================================================================== -->
+  <div class="nova-agent-root" id="novaAgentRoot">
+    <section
+      class="nova-chat-window hidden"
+      id="novaChatWindow"
+      role="dialog"
+      aria-label="Phantom AI Skincare Assistant"
+    >
+      <header class="nova-chat-header">
+        <div class="nova-head-left">
+          <span class="nova-avatar-dot" aria-hidden="true">
+            <!-- Sleek Phantom Cyber-Shield SVG -->
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L4 5.5v6.2c0 5 3.4 9.6 8 10.8 4.6-1.2 8-5.8 8-10.8V5.5L12 2z" />
+              <path d="M8.5 11.2c1-1.1 2-1.1 3 0" />
+              <path d="M12.5 11.2c1-1.1 2-1.1 3 0" />
+              <circle cx="12" cy="14.5" r="1.2" fill="currentColor" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="nova-title">Phantom AI</h3>
+            <span class="nova-status" data-i18n="chat.subtitle">Phantom AI • Built under TechPhantom by Vineet Mishra</span>
+          </div>
+        </div>
+        <button type="button" class="nova-close-btn" id="btnCloseNovaChat" aria-label="Close chat">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="nova-messages" id="novaMessages" aria-live="polite"></div>
+      <div class="nova-quick-chips" id="novaQuickChips"></div>
+
+      <form class="nova-input-form" id="novaChatForm">
+        <input
+          type="text"
+          id="novaChatInput"
+          class="nova-input"
+          autocomplete="off"
+          placeholder="Ask Phantom AI about skin, serums, or diet..."
+          data-i18n-placeholder="chat.placeholder"
+        />
+        <button type="submit" class="nova-send-btn" aria-label="Send message">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Bottom-Right Glowing Phantom Cyber-Shield Orb -->
+    <button
+      type="button"
+      class="nova-orb-btn"
+      id="btnToggleNovaChat"
+      aria-expanded="false"
+      aria-controls="novaChatWindow"
+    >
+      <span class="orb-halo" aria-hidden="true"></span>
+      <span class="orb-core" aria-hidden="true">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L4 5.5v6.2c0 5 3.4 9.6 8 10.8 4.6-1.2 8-5.8 8-10.8V5.5L12 2z" />
+          <circle cx="9.5" cy="11" r="1.1" fill="currentColor" />
+          <circle cx="14.5" cy="11" r="1.1" fill="currentColor" />
+          <path d="M9.5 14.5c1.5 1 3.5 1 5 0" />
+        </svg>
+      </span>
+      <span class="orb-label" data-i18n="chat.orbLabel">Phantom AI</span>
+    </button>
+  </div>
+</body>
+</html>
